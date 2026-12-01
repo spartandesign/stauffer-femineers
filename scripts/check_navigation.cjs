@@ -34,9 +34,9 @@ const assert = require('node:assert/strict');
       }
     }
     await go('wearables-project.html');
-    assert.equal(await page.locator('#november-16').getAttribute('open'), '');
-    await page.locator('#november-16').getByRole('link', { name: 'Open the full pathway guide', exact: true }).click();
-    assert(page.url().endsWith('/wearable-build.html'));
+    assert.equal(await page.locator('#december-7').getAttribute('open'), '');
+    await page.locator('#december-7').getByRole('link', { name: 'Open the full pathway guide', exact: true }).click();
+    assert(page.url().endsWith('/wearable-test.html'));
     assert(await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Wearables', exact: true }).isVisible());
     await go('mentors.html#january-25');
     assert.equal(await page.locator('#january-25').getAttribute('open'), '');

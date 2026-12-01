@@ -9,7 +9,7 @@ from september_backup import AGENDA, MENTOR, STUDENT, build_pages, sync_notices
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CURRENT_SESSION = "november-16"
+CURRENT_SESSION = "december-7"
 
 # Date labels and curriculum links are shared by the student and mentor entry pages.
 SESSIONS = [
@@ -150,15 +150,15 @@ def pathway_choices():
 
 
 def home():
-    body = hero("Stauffer Femineers · 2026–2027", 'November 16:<br>prototype &amp; <span>build.</span>', 'Bring your approved design to life. Test a small prototype, use what you learn to begin construction, and capture your progress for Canvas Checkpoint 2.')
-    body += '<section class="section compact"><div class="next-session"><div><p class="eyebrow">Next workday · Monday, November 16, 2026</p><h2>Design What’s Next</h2><p>Start with your October Design Ready package, confirm your first test with a mentor, and prototype before permanent construction.</p><p>Room 14 · 8:00 a.m.–2:41 p.m. · 36 students · Six home tables</p><p>Snack 9:38–9:51 a.m. · Lunch 12:29–12:59 p.m.</p></div><div class="button-row">' + link("phase-3-build.html", "Open the November 16 workday", "button") + link("mentors.html#november-16", "Open the mentor plan", "button secondary") + '</div></div>'
+    body = hero("Stauffer Femineers · 2026–2027", 'December 7:<br>build &amp; <span>test.</span>', 'Continue construction, test one subsystem, and improve one problem with evidence. Save your mid-build results and leave a clear January restart plan.')
+    body += '<section class="section compact"><div class="next-session"><div><p class="eyebrow">Next workday · Monday, December 7, 2026</p><h2>Build &amp; Test</h2><p>Start with your latest build evidence and next action. Test and repair your project, then label and store it safely for winter break.</p><p>Room 14 · 8:00 a.m.–2:41 p.m. · 36 students · Six home tables</p><p>Snack 9:38–9:51 a.m. · Lunch 12:29–12:59 p.m.</p></div><div class="button-row">' + link("phase-4-test.html", "Open the December 7 workday", "button") + link("mentors.html#december-7", "Open the mentor plan", "button secondary") + link('mid-build-evidence.html', 'Mid-build evidence & restart plan', 'button secondary') + '</div></div>'
     body += pathway_choices() + '</section>'
     body += '<section class="section compact"><div class="hub-links">' + link("tutorials.html", "Find a tutorial or example") + link("program-roadmap.html", "See every program date") + link("lunch-checkpoints.html", "Prepare for a lunch checkpoint") + '</div><details class="curriculum-detail" id="assigned-path"><summary>Pathway placement &amp; family commitment</summary><div class="detail-body"><p>First-year Femineers complete Creative Robotics in pairs. Second-year Femineers complete Wearables individually. Third-year Femineers choose either pathway; mentors confirm the final roster.</p><p>Five school-day work sessions take place in Room 14. Students and families arrange and complete all missed regular classwork.</p>' + link("family-commitment.html", "Read the complete family information", "button secondary") + '</div></details></section>'
     return body
 
 
 def my_project():
-    return hero("My Project", 'Choose your <span>pathway.</span>', 'Get ready for Monday, November 16: open your pathway, review your approved design, and plan your first prototype test. Save your results and construction progress for Checkpoint 2.') + '<section class="section compact">' + pathway_choices() + '<div class="callout teal"><strong>Know your home table:</strong> W1–W3 have six Wearables students each. R1–R3 have three Robotics pairs each. Equipment stays assigned to the table or team.</div><div class="hub-links">' + link("start-here.html", "New to Femineers? Read the full introduction") + link("tutorials.html", "Explore all tutorials") + link("program-roadmap.html", "Open the full roadmap") + '</div></section>'
+    return hero("My Project", 'Choose your <span>pathway.</span>', 'Get ready for Monday, December 7: open your pathway, review your latest build evidence, and choose a clear test. Save your results, make one improvement, and prepare your January restart plan.') + '<section class="section compact">' + pathway_choices() + '<div class="callout teal"><strong>Know your home table:</strong> W1–W3 have six Wearables students each. R1–R3 have three Robotics pairs each. Equipment stays assigned to the table or team.</div><div class="hub-links">' + link("start-here.html", "New to Femineers? Read the full introduction") + link("tutorials.html", "Explore all tutorials") + link("program-roadmap.html", "Open the full roadmap") + '</div></section>'
 
 
 def session_summary(s):
@@ -169,7 +169,7 @@ def pathway(path):
     wearables = path == "w"
     label = "Wearables" if wearables else "Creative Robotics"
     body = hero(f'My Project · {label}', 'One workday.<br>One clear <span>next step.</span>', '18 individual projects · Tables W1–W3 · Jennifer' if wearables else '18 students · Nine teams of two · Tables R1–R3 · Stephanie')
-    body += '<section class="section compact"><div class="hub-links">' + link("my-project.html", "Change pathway") + link("wearable-technology.html" if wearables else "creative-robotics.html", "Read the full pathway introduction") + link("tutorials.html", "Explore the tutorial library") + '</div><p class="section-intro">November 16 is expanded below. Review your approved design, test a small prototype, and then build. Earlier sessions remain available for reference.</p>'
+    body += '<section class="section compact"><div class="hub-links">' + link("my-project.html", "Change pathway") + link("wearable-technology.html" if wearables else "creative-robotics.html", "Read the full pathway introduction") + link("tutorials.html", "Explore the tutorial library") + '</div><p class="section-intro">December 7 is expanded below. Test and repair your project, save your evidence, and prepare safe winter storage with a January restart plan. Earlier sessions remain available for reference.</p>'
     for i, s in enumerate(SESSIONS):
         body += f'<details class="curriculum-detail" id="{s["id"]}"' + (' open' if s['id'] == CURRENT_SESSION else '') + f'><summary>{session_summary(s)}</summary><div class="detail-body">'
         task = s.get(f'{path}_task', s['goal'])
@@ -211,8 +211,8 @@ def room_plan():
 
 
 def mentors():
-    body = hero('Tri · Jennifer · Stephanie', 'Your mentor<br><span>start page.</span>', 'Prepare for Monday, November 16: review Design Ready status, rehearse prototype tests, and stage approved materials. Jennifer leads Wearables, Stephanie leads Robotics, and Tri clears technical gates.')
-    body += '<section class="section compact"><div class="next-session"><div><p class="eyebrow">Monday, November 16 · Phase 3</p><h2>Prototype first. Build from evidence.</h2><p>Room 14 · 8:00 a.m.–2:41 p.m. · Snack 9:38–9:51 a.m. · Lunch 12:29–12:59 p.m.</p><p>Review each project’s approval and first test, release checked materials, and prepare the reusable workday logs. Finish with Checkpoint 2 evidence and a December next step.</p></div><div class="button-row">' + link('mentor-lesson-plans.html#day-3', 'Open the November 16 mentor plan', 'button') + link('#november-16', 'Review November 16 roles', 'button secondary') + link('mentor-print-center.html#later-workdays', 'Find the workday print materials', 'button secondary') + '</div></div></section>'
+    body = hero('Tri · Jennifer · Stephanie', 'Your mentor<br><span>start page.</span>', 'Prepare for Monday, December 7: review Project Rescue starting actions, stage known-good examples, and prepare labeled winter storage. Jennifer leads Wearables, Stephanie leads Robotics, and Tri clears technical gates.')
+    body += '<section class="section compact"><div class="next-session"><div><p class="eyebrow">Monday, December 7 · Phase 4</p><h2>Build, test, and store safely.</h2><p>Room 14 · 8:00 a.m.–2:41 p.m. · Snack 9:38–9:51 a.m. · Lunch 12:29–12:59 p.m.</p><p>Review each project’s next action, prepare controlled tests and the reusable workday logs, and resolve faults before storage. Finish with mid-build evidence, code backups, and a January restart plan.</p></div><div class="button-row">' + link('mentor-lesson-plans.html#day-4', 'Open the December 7 mentor plan', 'button') + link('#december-7', 'Review December 7 roles', 'button secondary') + link('mentor-print-center.html#later-workdays', 'Find the workday print materials', 'button secondary') + '</div></div></section>'
     body += '<section class="section compact" id="station-prep"><p class="eyebrow">Prepare for each station</p><h2>Station mentor guides</h2><p>Gather and sort, rehearse the illustrated steps, review any starter code, and complete the physical equipment checks before students arrive. Use the dated guide and checklist for the event you are preparing.</p><div class="lesson-grid">' + ''.join('<article class="lesson-block"><h3>' + link(url, title) + '</h3><p>' + description + '</p></article>' for url, title, description in [
         (MENTOR, 'September 24 · Backup plan reference', 'Full-day agenda, confirmed supplies, sewing and blocks activities, paper/observed alternatives, adjusted print guidance, and proposal review.'),
         ('mentor-badge-prep.html', 'October 13 · Glow Up Your Badge', 'District kickoff: prototype walkthrough, diagrams, video and photo tutorials, supply sorting, 20-minute plan, and release record.'),
@@ -236,6 +236,8 @@ def mentors():
             body += '<details class="agenda-detail"><summary>September 24 agenda · Thursday bells</summary><div class="agenda-wrap"><table class="agenda-table"><thead><tr><th>Time</th><th>Plan</th></tr></thead><tbody>' + ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in AGENDA) + '</tbody></table></div><p>Use this active backup agenda with the established Thursday bells. Paper symbol design and an observed NeoPixel preview replace those physical stations today; label the missing hands-on tests as deferred.</p></details>'
         elif s['id'] == 'october-13':
             body += '<p>' + link('mentor-badge-prep.html', 'Open the illustrated badge preparation guide') + ' · ' + link('mentor-badge-checklist.html', 'Print the October 13 station checklist') + '</p>'
+        elif s['id'] == 'november-16':
+            body += '<p>' + link('mentor-november-prototypes.html', 'November working model assembly guide') + '</p>'
         elif 'lunch' in s['kind'].lower():
             body += '<p class="form-helper">Wednesday lunch · Room 14 · 11:37 a.m.–12:07 p.m.</p>'
         body += '</div></details>'
